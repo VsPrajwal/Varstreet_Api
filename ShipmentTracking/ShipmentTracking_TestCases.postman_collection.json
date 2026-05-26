@@ -119,6 +119,106 @@
             }
           ]
         },
+          {
+            "name": "Simple Create API Tests",
+            "item": [
+              {
+                "name": "Simple Valid Create",
+                "request": {
+                  "method": "POST",
+                  "header": [
+                    { "key": "Content-Type", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{authToken}}" }
+                  ],
+                  "url": {
+                    "raw": "{{baseUrl}}/ShipmentTrack/create",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["ShipmentTrack", "create"]
+                  },
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"carrier\": \"FedEx 2 day\",\n  \"documentid\": 4649771,\n  \"documentpartid\": 30635944,\n  \"documentno\": \"876816\",\n  \"itemsrl\": \"214235213512\",\n  \"poid\":\"1107573\",\n  \"poitemid\": 2217438,\n  \"poitemtrackid\": 22174381,\n  \"project\": \"Project-Alpha1\",\n  \"oem\": \"OEM-TEST[02]\",\n  \"shipmentamount\": 187.86,\n  \"shippedquantity\": 4,\n  \"sku\": \"5302553\",\n  \"trackingno\": \"TRK123456912324512\",\n  \"trackingurl\": \"https://www.fedex.com\",\n  \"varcompanyid\": 6036\n}"
+                  }
+                }
+              },
+              {
+                "name": "Missing Required Field (carrier)",
+                "request": {
+                  "method": "POST",
+                  "header": [
+                    { "key": "Content-Type", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{authToken}}" }
+                  ],
+                  "url": {
+                    "raw": "{{baseUrl}}/ShipmentTrack/create",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["ShipmentTrack", "create"]
+                  },
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"documentid\": 4649771,\n  \"documentpartid\": 30635944,\n  \"documentno\": \"876816\",\n  \"itemsrl\": \"214235213512\",\n  \"poid\":\"1107573\",\n  \"poitemid\": 2217438,\n  \"poitemtrackid\": 22174381,\n  \"project\": \"Project-Alpha1\",\n  \"oem\": \"OEM-TEST[02]\",\n  \"shipmentamount\": 187.86,\n  \"shippedquantity\": 4,\n  \"sku\": \"5302553\",\n  \"trackingno\": \"TRK123456912324512\",\n  \"trackingurl\": \"https://www.fedex.com\",\n  \"varcompanyid\": 6036\n}"
+                  }
+                }
+              },
+              {
+                "name": "Invalid Data Type (shippedquantity as string)",
+                "request": {
+                  "method": "POST",
+                  "header": [
+                    { "key": "Content-Type", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{authToken}}" }
+                  ],
+                  "url": {
+                    "raw": "{{baseUrl}}/ShipmentTrack/create",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["ShipmentTrack", "create"]
+                  },
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"carrier\": \"FedEx 2 day\",\n  \"documentid\": 4649771,\n  \"documentpartid\": 30635944,\n  \"documentno\": \"876816\",\n  \"itemsrl\": \"214235213512\",\n  \"poid\":\"1107573\",\n  \"poitemid\": 2217438,\n  \"poitemtrackid\": 22174381,\n  \"project\": \"Project-Alpha1\",\n  \"oem\": \"OEM-TEST[02]\",\n  \"shipmentamount\": 187.86,\n  \"shippedquantity\": \"four\",\n  \"sku\": \"5302553\",\n  \"trackingno\": \"TRK123456912324512\",\n  \"trackingurl\": \"https://www.fedex.com\",\n  \"varcompanyid\": 6036\n}"
+                  }
+                }
+              },
+              {
+                "name": "Negative Value (shippedquantity)",
+                "request": {
+                  "method": "POST",
+                  "header": [
+                    { "key": "Content-Type", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{authToken}}" }
+                  ],
+                  "url": {
+                    "raw": "{{baseUrl}}/ShipmentTrack/create",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["ShipmentTrack", "create"]
+                  },
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"carrier\": \"FedEx 2 day\",\n  \"documentid\": 4649771,\n  \"documentpartid\": 30635944,\n  \"documentno\": \"876816\",\n  \"itemsrl\": \"214235213512\",\n  \"poid\":\"1107573\",\n  \"poitemid\": 2217438,\n  \"poitemtrackid\": 22174381,\n  \"project\": \"Project-Alpha1\",\n  \"oem\": \"OEM-TEST[02]\",\n  \"shipmentamount\": 187.86,\n  \"shippedquantity\": -2,\n  \"sku\": \"5302553\",\n  \"trackingno\": \"TRK123456912324512\",\n  \"trackingurl\": \"https://www.fedex.com\",\n  \"varcompanyid\": 6036\n}"
+                  }
+                }
+              },
+              {
+                "name": "Extra Field (unexpected)",
+                "request": {
+                  "method": "POST",
+                  "header": [
+                    { "key": "Content-Type", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{authToken}}" }
+                  ],
+                  "url": {
+                    "raw": "{{baseUrl}}/ShipmentTrack/create",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["ShipmentTrack", "create"]
+                  },
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"carrier\": \"FedEx 2 day\",\n  \"documentid\": 4649771,\n  \"documentpartid\": 30635944,\n  \"documentno\": \"876816\",\n  \"itemsrl\": \"214235213512\",\n  \"poid\":\"1107573\",\n  \"poitemid\": 2217438,\n  \"poitemtrackid\": 22174381,\n  \"project\": \"Project-Alpha1\",\n  \"oem\": \"OEM-TEST[02]\",\n  \"shipmentamount\": 187.86,\n  \"shippedquantity\": 4,\n  \"sku\": \"5302553\",\n  \"trackingno\": \"TRK123456912324512\",\n  \"trackingurl\": \"https://www.fedex.com\",\n  \"varcompanyid\": 6036,\n  \"unexpectedField\": \"should be ignored or error\"\n}"
+                  }
+                }
+              }
+            ]
+          },
         {
           "name": "TC02 - Get records filtered by poid",
           "request": {
