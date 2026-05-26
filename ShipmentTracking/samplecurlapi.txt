@@ -1,0 +1,126 @@
+Token:
+
+curl -X 'POST' \
+  'https://qa.varstreet.com/lowcodev2/VARSTAGRxxpPq0EVSQAAPIGgzOt/token' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "username": "vssupport",
+  "password": "vssupport"
+}'
+On ID:
+
+curl -X 'GET' \
+  'https://qa.varstreet.com/lowcodev2/api/VARSTAGRxxpPq0EVSQAAPIGgzOt/ShipmentTrack/779008' \
+  -H 'accept: application/json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNlbGxlcklkIjoiNjAzNiIsIm1lbWJlcklkIjoiMTM3ODQiLCJkZWZhdWx0UHJpY2VQcm9maWxlSWQiOiIxMDA1OCIsIlRpbWV6b25lIjoiQW1lcmljYS9Mb3NfQW5nZWxlcyIsIkRhdGVUaW1lRm9ybWF0IjoibW0tZGQteXl5eSBoaDptbTpzcyIsImFwcGxpY2F0aW9uQ29kZSI6IlZBUlNUQUdSeHhwUHEwRVZTUUFBUElHZ3pPdCIsIm5iZiI6MTc3OTEwNjEyNiwiZXhwIjoxNzgyMTA2MTI2LCJpYXQiOjE3NzkxMDYxMjYsImlzcyI6Imh0dHBzOi8vdnNhcGkudmFyc3RyZWV0LmNvbSIsImF1ZCI6Imh0dHBzOi8vYmFja29mZmljZS52YXJzdHJlZXQuY29tIn0.i2e_NgMhsfSvnG7Ndhj3LX3AFQ9kSzveW1r4harJPfU'
+
+  response:
+  {
+  "success": true,
+  "message": null,
+  "data": {
+    "backorderedquantity": null,
+    "branchorderno": null,
+    "carrier": "Carrier",
+    "contractno": null,
+    "custcarrier": null,
+    "customfield1": null,
+    "customfield2": null,
+    "customfield3": null,
+    "customfield4": null,
+    "customfield5": null,
+    "custtrackingno": null,
+    "deliverydate": null,
+    "distdispatchno": null,
+    "distorderno": null,
+    "documentid": 4649773,
+    "documentno": null,
+    "documentpartid": 23634887,
+    "enteredby": null,
+    "enteredon": "08-10-2019 12:31:06 AM",
+    "estdeliverydate": null,
+    "estshipdate": null,
+    "eta": null,
+    "image": null,
+    "invoicenumber": null,
+    "isestsendmail": null,
+    "issendmail": "Y",
+    "itemsrl": null,
+    "lastupdatedby": 9999,
+    "lastupdateon": "08-10-2019 02:01:43 AM",
+    "notes": null,
+    "notifiedon": null,
+    "notifysalesrep": null,
+    "oem": null,
+    "poid": 779008,
+    "poitemid": 1428311,
+    "poitemtrackid": 2281721,
+    "project": null,
+    "projectname": null,
+    "serviceenddate": null,
+    "servicestartdate": null,
+    "shipdate": null,
+    "shipmentamount": null,
+    "shippedquantity": null,
+    "shipweight": null,
+    "sku": "Iphone-7",
+    "source": null,
+    "srlno": null,
+    "status": null,
+    "trackingno": "456",
+    "trackingtype": null,
+    "trackingurl": "http://abc.com",
+    "transferflag": null,
+    "varcompanyid": 6036,
+    "vendorname": null,
+    "warehouseno": null
+  }
+}
+
+fetch All
+
+curl -X 'GET' \
+  'https://qa.varstreet.com/lowcodev2/api/VARSTAGRxxpPq0EVSQAAPIGgzOt/ShipmentTrack?varcompanyid=6036' \
+  -H 'accept: application/json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNlbGxlcklkIjoiNjAzNiIsIm1lbWJlcklkIjoiMTM3ODQiLCJkZWZhdWx0UHJpY2VQcm9maWxlSWQiOiIxMDA1OCIsIlRpbWV6b25lIjoiQW1lcmljYS9Mb3NfQW5nZWxlcyIsIkRhdGVUaW1lRm9ybWF0IjoibW0tZGQteXl5eSBoaDptbTpzcyIsImFwcGxpY2F0aW9uQ29kZSI6IlZBUlNUQUdSeHhwUHEwRVZTUUFBUElHZ3pPdCIsIm5iZiI6MTc3OTEwNDg3OSwiZXhwIjoxNzgyMTA0ODc5LCJpYXQiOjE3NzkxMDQ4NzksImlzcyI6Imh0dHBzOi8vdnNhcGkudmFyc3RyZWV0LmNvbSIsImF1ZCI6Imh0dHBzOi8vYmFja29mZmljZS52YXJzdHJlZXQuY29tIn0.-GwyX5cJBAi6mVmCgphhs5XmzS4cuUZlzcMPj5ZDIfw'
+
+
+
+Create 
+
+curl --location 'https://qa.varstreet.com/lowcodev2/api/VARSTAGRxxpPq0EVSQAAPIGgzOt/ShipmentTrack/create' \
+--header 'accept: */*' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNlbGxlcklkIjoiNjAzNiIsIm1lbWJlcklkIjoiMTM3ODQiLCJkZWZhdWx0UHJpY2VQcm9maWxlSWQiOiIxMDA1OCIsIlRpbWV6b25lIjoiQW1lcmljYS9Mb3NfQW5nZWxlcyIsIkRhdGVUaW1lRm9ybWF0IjoibW0tZGQteXl5eSBoaDptbTpzcyIsImFwcGxpY2F0aW9uQ29kZSI6IlZBUlNUQUdSeHhwUHEwRVZTUUFBUElHZ3pPdCIsIm5iZiI6MTc3ODc2MDU0MCwiZXhwIjoxNzgxNzYwNTQwLCJpYXQiOjE3Nzg3NjA1NDAsImlzcyI6Imh0dHBzOi8vdnNhcGkudmFyc3RyZWV0LmNvbSIsImF1ZCI6Imh0dHBzOi8vYmFja29mZmljZS52YXJzdHJlZXQuY29tIn0.XtHqvN4EeJJ0oxezWT13RgknMkeB4AYbl5kGKkz44fA' \
+--data '{
+  "carrier": "FedEx Ground",
+  "documentid": 4649771,
+  "documentpartid": 23634869,
+  "documentno": "DOC-4649771",
+  "itemsrl": "SRL-10001",
+  "poid": 779007,
+  "poitemid": 8865475,
+  "poitemtrackid": 2281720,
+  "project": "Project-Alpha",
+  "oem": "OEM-TEST[01]",
+  "shipmentamount": 2500,
+  "shippedquantity": 10,
+  "sku": "Iphone-7",
+  "trackingno": "TRK123456789",
+  "trackingurl": "https://www.fedex.com",
+  "varcompanyid": 6036
+}'
+
+curl -X 'PUT' \
+  'https://qa.varstreet.com/lowcodev2/api/VARSTAGRxxpPq0EVSQAAPIGgzOt/ShipmentTrack/update' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNlbGxlcklkIjoiNjAzNiIsIm1lbWJlcklkIjoiMTM3ODQiLCJkZWZhdWx0UHJpY2VQcm9maWxlSWQiOiIxMDA1OCIsIlRpbWV6b25lIjoiQW1lcmljYS9Mb3NfQW5nZWxlcyIsIkRhdGVUaW1lRm9ybWF0IjoibW0tZGQteXl5eSBoaDptbTpzcyIsImFwcGxpY2F0aW9uQ29kZSI6IlZBUlNUQUdSeHhwUHEwRVZTUUFBUElHZ3pPdCIsIm5iZiI6MTc3OTE5NTMxMiwiZXhwIjoxNzgyMTk1MzEyLCJpYXQiOjE3NzkxOTUzMTIsImlzcyI6Imh0dHBzOi8vdnNhcGkudmFyc3RyZWV0LmNvbSIsImF1ZCI6Imh0dHBzOi8vYmFja29mZmljZS52YXJzdHJlZXQuY29tIn0.gvqYAHkmW2a4z1xWe5uqUmLMpGbEQtMLRAd_1KqCsQo' \
+  -d '{
+  "poid": 779007,
+  "poitemtrackid": 2281720,
+  "documentpartid": 23634869,
+  "custcarrier": "FEDEX 2 DAY",
+  "poitemid": 8865475
+}'

@@ -1,0 +1,66 @@
+Shipment (Tracking) Validations — POItemTrackingDetails.aspx.cs
+Client-Side Validations (JavaScript)
+Validation() / ValidationAndNew() — Save / Save & New buttons
+
+#	Field	Condition	Message
+1	ddlSku	SKU dropdown is empty	"SKU not selected, please select SKU."
+2	ddlCarrier	Tracking number entered but carrier is "Select Carrier" and no new carrier	"Carrier not selected, please select carrier."
+3	txtAddNew	Carrier is "Other" but new carrier textbox is empty	"Please add new carrier"
+4	txtTrackingNo / txtSerialNo	Both tracking number and serial number are empty	"Enter value for 'Tracking Number' or 'Serial Number'."
+5	txtQty	SKU ≠ "Select All SKUs", available qty > 0, shipped qty is empty or 0	"Enter Shipped Quantity."
+6	txtQty	Updating (hdUpdateFlag == "Y") and qty is 0	"Enter Shipped Quantity."
+7	txtQty	Available qty is 0 and adding new (hdUpdateFlag == "N")	"Tracking details already exists against the Line Item."
+8	txtQty	Update mode, available qty = 0, shipped qty > old qty	"Total Shipped Quantity exceeds the Line Item Quantity."
+9	txtQty	Update mode, available qty ≠ 0, (newQty - oldQty) > availableQty	"Total Shipped Quantity exceeds the Line Item Quantity."
+10	txtQty	Add mode, shipped qty > available qty	"Total Shipped Quantity exceeds the Line Item Quantity."
+11	QtyDdl	"Select All SKUs" selected and quantity dropdown = "0"	"Select Shipped Quantity."
+12	txtOEM	Contains characters outside [a-zA-Z0-9\- \[\]()]	"OEM must contain only alphanumeric characters, dashes, spaces, and brackets."
+13	txtProject	Contains characters outside [a-zA-Z0-9\- \[\]()]	"Project must contain only alphanumeric characters, dashes, spaces, and brackets."
+14	txtTrackingUrl	Carrier ≠ "Select Carrier" and URL fails regex (skipped for UPS/FedEx/USPS/OnTrac/Purolator)	"Invalid URL"
+15	txtTrackingNo / txtETA	No tracking/serial entered, no ETA, and vcid ≠ 6036/6882	"Please Enter 'Tracking Details' Or 'Estimated Time Of Arrival'."
+16	Multiple fields	Only ETA entered (no tracking/serial) but ship date/qty/weight/amount/backorder qty are filled	"In order to save (Ship Date, Ship Quantity, Ship Amount, Ship Weight, BackOrder Quantity) Tracking details must be entered."
+
+
+functionx() — Inline onkeypress Numeric Validation
+Field	Allowed	Message
+
+txtQty (Shipped Quantity)	Digits only	"Please Enter Valid Shipped Quantity"
+txtShipAmt (Shipment Amount)	Digits and .	"Please Enter Valid Shipment Amount"
+txtBackqty (Backorder Quantity)	Digits only	"Please Enter Valid BackOrder Quantity"
+chkduplicatecarrier() — onchange on txtAddNew
+Condition	Message
+Value is "selectcarrier" or "addnew" (case-insensitive, whitespace-stripped)	"Invalid carrier code entered!"
+Value matches an existing item in carrier dropdown	"Carrier already exists"
+
+
+CheckIfValidURL() — URL Format Validation
+Condition	Message
+URL doesn't match ^http(s?)\:\/\/[0-9a-zA-Z]... regex (skipped for UPS/FedEx/USPS/OnTrac/Purolator)	"Invalid URL"
+
+
+
+Field Constraints (HTML Attributes)
+Field	MaxLength	Readonly	Notes
+txtTrackingNo	4000	No	MultiLine textarea
+txtSerialNo	2500	No	MultiLine textarea
+txtNotes	3999	No	MultiLine textarea
+txtTrackingUrl	255	No	Disabled for UPS/FedEx/USPS/OnTrac/Purolator
+txtAddNew	20	No	
+txtQty	30	No	
+txtDate	30	Yes	Calendar picker only
+txtDate1	30	Yes	Calendar picker only
+txtDate2	30	Yes	Calendar picker only
+txtStartDate	30	Yes	Calendar picker only
+txtEndDate	30	Yes	Calendar picker only
+txtDeliveryDate	30	Yes	Calendar picker only
+txtShipAmt	30	No	
+txtShipWeight	30	No	
+txtBackqty	30	No	
+txtETA	50	No	
+txtCSIOrder	500	No	
+txtAsset	500	No	
+txtNamingConv	500	No	
+txtICCID	500	No	
+txtIMEI	500	No	
+txtOEM	30	No	
+txtProject	30	No	

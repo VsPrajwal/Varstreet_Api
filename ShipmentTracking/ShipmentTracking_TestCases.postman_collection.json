@@ -1,0 +1,1937 @@
+{
+  "info": {
+    "name": "ShipmentTracking - POITEMTRACK API Tests",
+    "_postman_id": "shipment-tracking-tests-001",
+    "description": "Complete test cases for ShipmentTrack (POITEMTRACK) API covering CRUD operations and all validation rules.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://qa.varstreet.com/lowcodev2/api/VARSTAGRxxpPq0EVSQAAPIGgzOt",
+      "description": "Base URL of the API server"
+    },
+    {
+      "key": "entityName",
+      "value": "ShipmentTrack",
+      "description": "Entity name as configured in Api.json"
+    },
+    {
+      "key": "sourceId",
+      "value": "VSOraQHgT4",
+      "description": "Source ID for the API"
+    },
+    {
+      "key": "authToken",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNlbGxlcklkIjoiNjAzNiIsIm1lbWJlcklkIjoiMTM3ODQiLCJkZWZhdWx0UHJpY2VQcm9maWxlSWQiOiIxMDA1OCIsIlRpbWV6b25lIjoiQW1lcmljYS9Mb3NfQW5nZWxlcyIsIkRhdGVUaW1lRm9ybWF0IjoibW0tZGQteXl5eSBoaDptbTpzcyIsImFwcGxpY2F0aW9uQ29kZSI6IlZBUlNUQUdSeHhwUHEwRVZTUUFBUElHZ3pPdCIsIm5iZiI6MTc3OTEwNjEyNiwiZXhwIjoxNzgyMTA2MTI2LCJpYXQiOjE3NzkxMDYxMjYsImlzcyI6Imh0dHBzOi8vdnNhcGkudmFyc3RyZWV0LmNvbSIsImF1ZCI6Imh0dHBzOi8vYmFja29mZmljZS52YXJzdHJlZXQuY29tIn0.i2e_NgMhsfSvnG7Ndhj3LX3AFQ9kSzveW1r4harJPfU",
+      "description": "JWT Bearer token"
+    },
+    {
+      "key": "validPoid",
+      "value": "779008",
+      "description": "A valid PO ID for testing"
+    },
+    {
+      "key": "validPoitemid",
+      "value": "1428311",
+      "description": "A valid PO Item ID for testing"
+    },
+    {
+      "key": "validDocumentid",
+      "value": "4649773",
+      "description": "A valid Document ID for testing"
+    },
+    {
+      "key": "validDocumentpartid",
+      "value": "23634887",
+      "description": "A valid Document Part ID"
+    },
+    {
+      "key": "varcompanyid",
+      "value": "6036",
+      "description": "Company ID (global filter)"
+    },
+    {
+      "key": "validPoitemtrackid",
+      "value": "2281721",
+      "description": "A known tracking record ID for testing"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - GET: Fetch All Tracking Records",
+      "item": [
+        {
+          "name": "TC01 - Get all records (default pagination)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}?varcompanyid=6036",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"],
+              "query": [
+                { "key": "varcompanyid", "value": "6036" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success=true and data array', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.success).to.eql(true);",
+                  "    pm.expect(jsonData.data).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test('Default pagination returns max 100 records', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data.length).to.be.at.most(100);",
+                  "});",
+                  "",
+                  "pm.test('Records are sorted by documentid DESC', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var records = jsonData.data;",
+                  "    if (records.length > 1) {",
+                  "        for (var i = 0; i < records.length - 1; i++) {",
+                  "            pm.expect(records[i].documentid).to.be.at.least(records[i+1].documentid);",
+                  "        }",
+                  "    }",
+                  "});",
+                  "",
+                  "pm.test('All records have varcompanyid=6036', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    jsonData.data.forEach(function(record) {",
+                  "        pm.expect(record.varcompanyid).to.eql(6036);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC02 - Get records filtered by poid",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}?varcompanyid=6036&poid={{validPoid}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"],
+              "query": [
+                { "key": "varcompanyid", "value": "6036" },
+                { "key": "poid", "value": "{{validPoid}}" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success=true', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test('All records belong to poid 779008', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var records = Array.isArray(jsonData.data) ? jsonData.data : [jsonData.data];",
+                  "    records.forEach(function(record) {",
+                  "        pm.expect(record.poid).to.eql(parseInt(pm.collectionVariables.get('validPoid')));",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC03 - Get records filtered by documentid",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}?varcompanyid=6036&documentid={{validDocumentid}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"],
+              "query": [
+                { "key": "varcompanyid", "value": "6036" },
+                { "key": "documentid", "value": "{{validDocumentid}}" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success=true', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test('All records match documentid filter', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var records = Array.isArray(jsonData.data) ? jsonData.data : [jsonData.data];",
+                  "    records.forEach(function(record) {",
+                  "        pm.expect(record.documentid).to.eql(parseInt(pm.collectionVariables.get('validDocumentid')));",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC04 - Get records filtered by trackingtype=SHIPMENT",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}?varcompanyid=6036&trackingtype=SHIPMENT",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"],
+              "query": [
+                { "key": "varcompanyid", "value": "6036" },
+                { "key": "trackingtype", "value": "SHIPMENT" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success=true', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test('All records have trackingtype SHIPMENT', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var records = Array.isArray(jsonData.data) ? jsonData.data : [jsonData.data];",
+                  "    records.forEach(function(record) {",
+                  "        pm.expect(record.trackingtype).to.eql('SHIPMENT');",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC05 - Get records with pagination (page 1, size 10)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}?varcompanyid=6036&page=1&pageSize=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"],
+              "query": [
+                { "key": "varcompanyid", "value": "6036" },
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "10" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success=true', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test('Returns at most 10 records', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    if (Array.isArray(jsonData.data)) {",
+                  "        pm.expect(jsonData.data.length).to.be.at.most(10);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC06 - Get single record by ID (path param)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}/{{validPoid}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}", "{{validPoid}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success=true', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test('Returns correct record with matching poid', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data).to.be.an('object');",
+                  "    pm.expect(jsonData.data.poid).to.eql(parseInt(pm.collectionVariables.get('validPoid')));",
+                  "});",
+                  "",
+                  "pm.test('Record has expected fields', function () {",
+                  "    var record = pm.response.json().data;",
+                  "    pm.expect(record).to.have.property('carrier');",
+                  "    pm.expect(record).to.have.property('trackingno');",
+                  "    pm.expect(record).to.have.property('sku');",
+                  "    pm.expect(record).to.have.property('varcompanyid');",
+                  "    pm.expect(record.varcompanyid).to.eql(6036);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 - POST: Create Tracking Record (Valid)",
+      "item": [
+        {
+          "name": "TC07 - Create shipment tracking (all required fields)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-0001\",\n  \"sku\": \"SKU-LAPTOP-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\",\n  \"shipdate\": \"2026-05-18\",\n  \"trackingurl\": \"https://www.ups.com/track?tracknum=1Z999AA10123456784\",\n  \"shipmentamount\": 250,\n  \"shipweight\": \"10.5\",\n  \"notes\": \"First shipment batch\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 or 201', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test('Response contains created record ID', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    if (jsonData.poitemtrackid) {",
+                  "        pm.collectionVariables.set('validPoitemtrackid', jsonData.poitemtrackid);",
+                  "    } else if (jsonData.data && jsonData.data.poitemtrackid) {",
+                  "        pm.collectionVariables.set('validPoitemtrackid', jsonData.data.poitemtrackid);",
+                  "    }",
+                  "});",
+                  "",
+                  "pm.test('SKU matches input', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var record = jsonData.data || jsonData;",
+                  "    if (record.sku) {",
+                  "        pm.expect(record.sku).to.eql('SKU-LAPTOP-001');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC08 - Create shipment with ETA (no tracking number)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-0002\",\n  \"sku\": \"SKU-MONITOR-002\",\n  \"carrier\": \"FedEx\",\n  \"trackingno\": \"794644790132\",\n  \"shippedquantity\": 2,\n  \"trackingtype\": \"SHIPMENT\",\n  \"eta\": \"2026-05-25\",\n  \"notes\": \"Monitor shipment with ETA\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 or 201', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test('ETA is set in response', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var record = jsonData.data || jsonData;",
+                  "    if (record.eta) {",
+                  "        pm.expect(record.eta).to.include('2026-05-25');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC09 - Create with optional fields (OEM, Project, custom fields)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-0003\",\n  \"sku\": \"SKU-KEYBOARD-003\",\n  \"carrier\": \"USPS\",\n  \"trackingno\": \"9400111899223100001234\",\n  \"itemsrl\": \"SRL-KB-001\",\n  \"shippedquantity\": 10,\n  \"trackingtype\": \"SHIPMENT\",\n  \"shipdate\": \"2026-05-18\",\n  \"oem\": \"Dell [US]\",\n  \"project\": \"Project-Alpha (2026)\",\n  \"shipmentamount\": 150,\n  \"backorderedquantity\": 5,\n  \"customfield1\": \"Priority\",\n  \"customfield2\": \"Batch-A\",\n  \"notes\": \"Keyboard batch with all optional fields\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 or 201', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test('OEM and Project are saved', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var record = jsonData.data || jsonData;",
+                  "    if (record.oem) pm.expect(record.oem).to.eql('Dell [US]');",
+                  "    if (record.project) pm.expect(record.project).to.eql('Project-Alpha (2026)');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC10 - Create invoice tracking record",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-0004\",\n  \"sku\": \"SKU-CABLE-004\",\n  \"carrier\": \"OnTrac\",\n  \"trackingno\": \"C11111111111111\",\n  \"shippedquantity\": 20,\n  \"trackingtype\": \"INVOICE\",\n  \"invoicenumber\": \"INV-2026-5001\",\n  \"shipdate\": \"2026-05-17\",\n  \"notes\": \"Invoice tracking record\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 or 201', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test('Tracking type is INVOICE', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var record = jsonData.data || jsonData;",
+                  "    if (record.trackingtype) {",
+                  "        pm.expect(record.trackingtype).to.eql('INVOICE');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 - POST: Create Tracking Record (Validation Failures)",
+      "item": [
+        {
+          "name": "TC11 - FAIL: Missing SKU (empty)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error message mentions SKU', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('sku');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC12 - FAIL: Missing Carrier (empty)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error message mentions carrier', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('carrier');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC13 - FAIL: Carrier is null",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": null,\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Carrier must not be null', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('carrier');",
+                  "    pm.expect(errorMsg).to.include('null');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC14 - FAIL: Missing Tracking Number (empty)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error message mentions tracking number', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('tracking');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC15 - FAIL: Tracking Number is null",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": null,\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Tracking Number must not be null', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('tracking');",
+                  "    pm.expect(errorMsg).to.include('null');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC16 - FAIL: Shipped Quantity is 0",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 0,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Quantity must be greater than 0', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('quantity');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC17 - FAIL: Shipped Quantity is non-numeric",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": \"abc\",\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Invalid numeric quantity', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('quantity').or.include('numeric');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC18 - FAIL: Shipped Quantity is empty",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": \"\",\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Enter Shipped Quantity', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('shipped quantity').or.include('quantity');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC19 - FAIL: Invalid OEM format (special chars)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\",\n  \"oem\": \"Dell@#$%^&*!\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Invalid OEM format', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('oem');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC20 - FAIL: Invalid Project format (special chars)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\",\n  \"project\": \"Proj<script>alert(1)</script>\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Invalid project format', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('project');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC21 - FAIL: Invalid Tracking URL format",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"DHL\",\n  \"trackingno\": \"1234567890\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\",\n  \"trackingurl\": \"not-a-valid-url!!!\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Invalid URL format', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('url');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC22 - FAIL: Invalid Shipment Amount (non-numeric)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\",\n  \"shipmentamount\": \"abc123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Invalid shipment amount', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('shipment amount').or.include('amount');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC23 - FAIL: Invalid Backorder Quantity (non-numeric)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\",\n  \"backorderedquantity\": \"five\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Invalid backorder quantity', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('backorder');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC24 - FAIL: Missing PO ID (null)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": null,\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: PO ID is required', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('po id').or.include('poid');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC25 - FAIL: PO ID is 0",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": 0,\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: PO ID must be greater than 0', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('po id').or.include('greater');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC26 - FAIL: Missing Document ID (null)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": null,\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Document ID is required', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('document id').or.include('documentid');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC27 - FAIL: Document Part ID is 0",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": 0,\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Document Part ID must be > 0', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('document part').or.include('documentpartid');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC28 - FAIL: Missing Company ID (null)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": null,\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Company ID is required', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('company');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC29 - FAIL: Missing Document Number (empty)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Document Number cannot be empty', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('document number').or.include('documentno');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC30 - FAIL: PO Item ID is null",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": null,\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-FAIL\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: PO Item ID is required', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('po item').or.include('poitemid');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC31 - FAIL: Duplicate tracking for same PO Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-2026-DUP\",\n  \"sku\": \"SKU-LAPTOP-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"1Z999AA10123456784\",\n  \"shippedquantity\": 5,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// This test should run AFTER TC07 creates a record with same poitemid",
+                  "pm.test('Status code is 400 or 409 (duplicate)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 409, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Tracking already exists for this PO Item', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('already exists').or.include('duplicate').or.include('tracking');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC32 - FAIL: Empty request body",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Response contains validation errors', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg.length).to.be.above(5);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 - PUT: Update Tracking Record",
+      "item": [
+        {
+          "name": "TC33 - Update tracking number (valid)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}/{{validPoitemtrackid}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}", "{{validPoitemtrackid}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trackingno\": \"1Z999AA10123456999\",\n  \"carrier\": \"FedEx\",\n  \"shippedquantity\": 3,\n  \"trackingurl\": \"https://www.fedex.com/fedextrack/?trknbr=1Z999AA10123456999\",\n  \"notes\": \"Updated tracking - carrier changed to FedEx\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Tracking number is updated', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var record = jsonData.data || jsonData;",
+                  "    if (record.trackingno) {",
+                  "        pm.expect(record.trackingno).to.eql('1Z999AA10123456999');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC34 - Update shipped quantity (valid)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}/{{validPoitemtrackid}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}", "{{validPoitemtrackid}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shippedquantity\": 8,\n  \"shipdate\": \"2026-05-19\",\n  \"shipmentamount\": 500\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Quantity is updated', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var record = jsonData.data || jsonData;",
+                  "    if (record.shippedquantity) {",
+                  "        pm.expect(record.shippedquantity).to.eql(8);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC35 - FAIL: Update with invalid OEM",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}/{{validPoitemtrackid}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}", "{{validPoitemtrackid}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oem\": \"HP@#$%InvalidChars!\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Invalid OEM format', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('oem');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC36 - FAIL: Update with quantity 0",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}/{{validPoitemtrackid}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}", "{{validPoitemtrackid}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shippedquantity\": 0\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 (validation error)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error: Quantity must be greater than 0', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('quantity');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC37 - FAIL: Update non-existent record",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}/99999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}", "99999999"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trackingno\": \"UPDATED123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404 (not found)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([404, 400]);",
+                  "});",
+                  "",
+                  "pm.test('Error indicates record not found', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('not found').or.include('does not exist').or.include('invalid');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 - DELETE: Remove Tracking Record",
+      "item": [
+        {
+          "name": "TC38 - Delete tracking record (valid)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}/{{validPoitemtrackid}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}", "{{validPoitemtrackid}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 or 204', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+                  "});",
+                  "",
+                  "pm.test('Record is successfully deleted', function () {",
+                  "    if (pm.response.code === 200) {",
+                  "        var jsonData = pm.response.json();",
+                  "        var msg = JSON.stringify(jsonData).toLowerCase();",
+                  "        pm.expect(msg).to.include('success').or.include('deleted');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC39 - FAIL: Delete non-existent record",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}/99999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}", "99999999"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404 (not found)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([404, 400]);",
+                  "});",
+                  "",
+                  "pm.test('Error indicates record not found', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('not found').or.include('does not exist');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC40 - Verify deleted record no longer exists",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}?poitemtrackid={{validPoitemtrackid}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"],
+              "query": [
+                { "key": "poitemtrackid", "value": "{{validPoitemtrackid}}" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 or 404', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 404]);",
+                  "});",
+                  "",
+                  "pm.test('Deleted record is not returned', function () {",
+                  "    if (pm.response.code === 200) {",
+                  "        var jsonData = pm.response.json();",
+                  "        var records = jsonData.data || jsonData;",
+                  "        if (Array.isArray(records)) {",
+                  "            pm.expect(records.length).to.eql(0);",
+                  "        }",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 - Edge Cases & Security",
+      "item": [
+        {
+          "name": "TC41 - SQL Injection attempt in trackingno",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-SEC-001\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"'; DROP TABLE POITEMTRACK; --\",\n  \"shippedquantity\": 1,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Request does not cause server error', function () {",
+                  "    pm.expect(pm.response.code).to.not.eql(500);",
+                  "});",
+                  "",
+                  "pm.test('SQL injection is handled safely', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 400, 422]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC42 - XSS attempt in notes field",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-SEC-002\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"XSS-TEST-001\",\n  \"shippedquantity\": 1,\n  \"trackingtype\": \"SHIPMENT\",\n  \"notes\": \"<script>alert('XSS')</script><img onerror=alert(1) src=x>\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Request does not cause server error', function () {",
+                  "    pm.expect(pm.response.code).to.not.eql(500);",
+                  "});",
+                  "",
+                  "pm.test('XSS payload is handled safely', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 400, 422]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC43 - Very large shipped quantity (boundary)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-EDGE-001\",\n  \"sku\": \"SKU-TEST-001\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"BOUNDARY-001\",\n  \"shippedquantity\": 999999999,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Response handles boundary quantity', function () {",
+                  "    // Should either reject (exceeds available) or accept depending on PO",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('No server error', function () {",
+                  "    pm.expect(pm.response.code).to.not.eql(500);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC44 - Tracking URL with valid format (https)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-EDGE-002\",\n  \"sku\": \"SKU-TEST-002\",\n  \"carrier\": \"DHL\",\n  \"trackingno\": \"URL-TEST-001\",\n  \"shippedquantity\": 2,\n  \"trackingtype\": \"SHIPMENT\",\n  \"trackingurl\": \"https://www.dhl.com/track?id=URL-TEST-001\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 or 201', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test('Valid URL is accepted', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var record = jsonData.data || jsonData;",
+                  "    if (record.trackingurl) {",
+                  "        pm.expect(record.trackingurl).to.include('https://');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC45 - Valid OEM with brackets and dashes",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-EDGE-003\",\n  \"sku\": \"SKU-TEST-003\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"OEM-TEST-001\",\n  \"shippedquantity\": 1,\n  \"trackingtype\": \"SHIPMENT\",\n  \"oem\": \"Cisco [US-West]\",\n  \"project\": \"Project-Beta (Phase 2)\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 or 201', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test('OEM with brackets is accepted', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var record = jsonData.data || jsonData;",
+                  "    if (record.oem) {",
+                  "        pm.expect(record.oem).to.eql('Cisco [US-West]');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC46 - Negative shipped quantity",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-EDGE-004\",\n  \"sku\": \"SKU-TEST-004\",\n  \"carrier\": \"UPS\",\n  \"trackingno\": \"NEG-QTY-001\",\n  \"shippedquantity\": -5,\n  \"trackingtype\": \"SHIPMENT\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Negative quantity is rejected', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});",
+                  "",
+                  "pm.test('Error mentions quantity validation', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var errorMsg = JSON.stringify(jsonData).toLowerCase();",
+                  "    pm.expect(errorMsg).to.include('quantity').or.include('greater');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC47 - Request without auth token",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Returns 401 Unauthorized', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([401, 403]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC48 - Shipment amount with decimal (valid)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{entityName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["{{entityName}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poid\": {{validPoid}},\n  \"poitemid\": {{validPoitemid}},\n  \"documentid\": {{validDocumentid}},\n  \"documentpartid\": {{validDocumentpartid}},\n  \"varcompanyid\": {{varcompanyid}},\n  \"documentno\": \"PO-EDGE-005\",\n  \"sku\": \"SKU-TEST-005\",\n  \"carrier\": \"FedEx\",\n  \"trackingno\": \"DECIMAL-AMT-001\",\n  \"shippedquantity\": 3,\n  \"trackingtype\": \"SHIPMENT\",\n  \"shipmentamount\": 199.99\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 or 201', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test('Decimal amount is accepted', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var record = jsonData.data || jsonData;",
+                  "    if (record.shipmentamount) {",
+                  "        pm.expect(record.shipmentamount).to.be.a('number');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

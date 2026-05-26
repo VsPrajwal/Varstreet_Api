@@ -1,0 +1,1316 @@
+{
+  "SchemaType": "Table",
+  "EntityName": "ShipmentTrack",
+  "SourceId": "VSOraQHgT4",
+  "DbType": "Oracle",
+  "TableName": "POITEMTRACK",
+  "TableNameFunction": null,
+  "isDynamicDatabaseName": false,
+  "Database": null,
+  "DefaultPagination": 100,
+  "SortOrder": [],
+  "GlobalFilters": {
+    "Pattern": "T-1",
+    "Filters": [
+      {
+        "Id": "T-1",
+        "Field": "varcompanyid",
+        "ValueType": "VALUE",
+        "Value": "6036",
+        "Operator": "Equal"
+      }
+    ]
+  },
+  "DisableSchemaFilters": false,
+  "Attributes": [
+    {
+      "ColumnName": "BACKORDEREDQUANTITY",
+      "DataType": "Int",
+      "ApiPropertyName": "backorderedquantity",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "kkjoa5",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "BRANCHORDERNO",
+      "DataType": "String",
+      "ApiPropertyName": "branchorderno",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "qt9nh2",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "CARRIER",
+      "DataType": "String",
+      "ApiPropertyName": "carrier",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "9xu0mu",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "CONTRACTNO",
+      "DataType": "String",
+      "ApiPropertyName": "contractno",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "fydf5l",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "CUSTCARRIER",
+      "DataType": "String",
+      "ApiPropertyName": "custcarrier",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "otcwbb",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "CUSTOMFIELD1",
+      "DataType": "String",
+      "ApiPropertyName": "customfield1",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "sdzej0",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "CUSTOMFIELD2",
+      "DataType": "String",
+      "ApiPropertyName": "customfield2",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "e6m4mk",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "CUSTOMFIELD3",
+      "DataType": "String",
+      "ApiPropertyName": "customfield3",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "6sddxe",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "CUSTOMFIELD4",
+      "DataType": "String",
+      "ApiPropertyName": "customfield4",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "xccf01",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "CUSTOMFIELD5",
+      "DataType": "String",
+      "ApiPropertyName": "customfield5",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "ipm7l6",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "CUSTTRACKINGNO",
+      "DataType": "String",
+      "ApiPropertyName": "custtrackingno",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "cpm4k0",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "DELIVERYDATE",
+      "DataType": "Date",
+      "ApiPropertyName": "deliverydate",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "os2d16",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "DISTDISPATCHNO",
+      "DataType": "String",
+      "ApiPropertyName": "distdispatchno",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "ldbqld",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "DISTORDERNO",
+      "DataType": "String",
+      "ApiPropertyName": "distorderno",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "sulvj6",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "DOCUMENTID",
+      "DataType": "Int",
+      "ApiPropertyName": "documentid",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "5y1x2u",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "DOCUMENTNO",
+      "DataType": "String",
+      "ApiPropertyName": "documentno",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "6f78x1",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "DOCUMENTPARTID",
+      "DataType": "Int",
+      "ApiPropertyName": "documentpartid",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "4mbijt",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "ENTEREDBY",
+      "DataType": "Int",
+      "ApiPropertyName": "enteredby",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "hoyach",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "ENTEREDON",
+      "DataType": "Date",
+      "ApiPropertyName": "enteredon",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "e30sc0",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "ESTDELIVERYDATE",
+      "DataType": "Date",
+      "ApiPropertyName": "estdeliverydate",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "7mrqbr",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "ESTSHIPDATE",
+      "DataType": "Date",
+      "ApiPropertyName": "estshipdate",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "bmahbt",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "ETA",
+      "DataType": "String",
+      "ApiPropertyName": "eta",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "6uf0m0",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "IMAGE",
+      "DataType": "String",
+      "ApiPropertyName": "image",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "320j1j",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "INVOICENUMBER",
+      "DataType": "String",
+      "ApiPropertyName": "invoicenumber",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "y68aru",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "ISESTSENDMAIL",
+      "DataType": "String",
+      "ApiPropertyName": "isestsendmail",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "4y3q39",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "ISSENDMAIL",
+      "DataType": "String",
+      "ApiPropertyName": "issendmail",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "0aa90p",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "ITEMSRL",
+      "DataType": "String",
+      "ApiPropertyName": "itemsrl",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "uf7ob0",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "LASTUPDATEDBY",
+      "DataType": "Int",
+      "ApiPropertyName": "lastupdatedby",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "q5hgd7",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "LASTUPDATEON",
+      "DataType": "Date",
+      "ApiPropertyName": "lastupdateon",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "0uya3h",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "NOTES",
+      "DataType": "String",
+      "ApiPropertyName": "notes",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "fjo7b4",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "NOTIFIEDON",
+      "DataType": "Date",
+      "ApiPropertyName": "notifiedon",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "j8uh4m",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "NOTIFYSALESREP",
+      "DataType": "String",
+      "ApiPropertyName": "notifysalesrep",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "o1l14x",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "OEM",
+      "DataType": "String",
+      "ApiPropertyName": "oem",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "ynvxuu",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "POID",
+      "DataType": "Int",
+      "ApiPropertyName": "poid",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": true,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "1wsmm0",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "POITEMID",
+      "DataType": "Int",
+      "ApiPropertyName": "poitemid",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "vlfsa8",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "POITEMTRACKID",
+      "DataType": "Int",
+      "ApiPropertyName": "poitemtrackid",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "433xxg",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "PROJECT",
+      "DataType": "String",
+      "ApiPropertyName": "project",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "bh5ryw",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "PROJECTNAME",
+      "DataType": "String",
+      "ApiPropertyName": "projectname",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "cgjmvf",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "SERVICEENDDATE",
+      "DataType": "Date",
+      "ApiPropertyName": "serviceenddate",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "5qg2lc",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "SERVICESTARTDATE",
+      "DataType": "Date",
+      "ApiPropertyName": "servicestartdate",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "lruimj",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "SHIPDATE",
+      "DataType": "Date",
+      "ApiPropertyName": "shipdate",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "1gn40l",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "SHIPMENTAMOUNT",
+      "DataType": "Int",
+      "ApiPropertyName": "shipmentamount",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "0suf1v",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "SHIPPEDQUANTITY",
+      "DataType": "Int",
+      "ApiPropertyName": "shippedquantity",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "jmnzud",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "SHIPWEIGHT",
+      "DataType": "String",
+      "ApiPropertyName": "shipweight",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "8oojar",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "SKU",
+      "DataType": "String",
+      "ApiPropertyName": "sku",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "xd6lns",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "SOURCE",
+      "DataType": "String",
+      "ApiPropertyName": "source",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "7vc2vs",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "SRLNO",
+      "DataType": "Int",
+      "ApiPropertyName": "srlno",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "c7zkfl",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "STATUS",
+      "DataType": "String",
+      "ApiPropertyName": "status",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "dojlba",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "TRACKINGNO",
+      "DataType": "String",
+      "ApiPropertyName": "trackingno",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "925spo",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "TRACKINGTYPE",
+      "DataType": "String",
+      "ApiPropertyName": "trackingtype",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "ahpam5",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "TRACKINGURL",
+      "DataType": "String",
+      "ApiPropertyName": "trackingurl",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "sfwp0y",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "TRANSFERFLAG",
+      "DataType": "String",
+      "ApiPropertyName": "transferflag",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "81d1xb",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "VARCOMPANYID",
+      "DataType": "Int",
+      "ApiPropertyName": "varcompanyid",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "u9csdf",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "VENDORNAME",
+      "DataType": "String",
+      "ApiPropertyName": "vendorname",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "yzevxw",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    },
+    {
+      "ColumnName": "WAREHOUSENO",
+      "DataType": "String",
+      "ApiPropertyName": "warehouseno",
+      "Relational": false,
+      "Eval": null,
+      "DefaultValue": null,
+      "PrimaryKey": false,
+      "UniqueIdentifier": null,
+      "Derived": false,
+      "Function": null,
+      "EvalExecution": "None",
+      "AttributeAlias": "x9c4qj",
+      "LoadMany": true,
+      "DisableTimeZoneConvert": false
+    }
+  ],
+  "Relations": [],
+  "Validations": [
+    {
+      "apiPropertyName": "sku",
+      "rules": [
+        {
+          "type": "NOTEMPTY",
+          "errorMessage": "SKU not selected, please select SKU."
+        }
+      ],
+      "createRules": {
+        "inheritRules": "ALL",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "ALL",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "carrier",
+      "rules": [
+        {
+          "type": "NOTEMPTY",
+          "errorMessage": "Carrier not selected, please select carrier."
+        },
+        {
+          "type": "NOTNULL",
+          "errorMessage": "Carrier must not be null."
+        }
+      ],
+      "createRules": {
+        "inheritRules": "ALL",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "ALL",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "custcarrier",
+      "rules": [
+        {
+          "type": "NOTEMPTY",
+          "errorMessage": "Please add new carrier."
+        }
+      ],
+      "createRules": {
+        "inheritRules": "ALL",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "ALL",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "trackingno",
+      "rules": [
+        {
+          "type": "NOTEMPTY",
+          "errorMessage": "Tracking Number is required."
+        },
+        {
+          "type": "NOTNULL",
+          "errorMessage": "Tracking Number must not be null."
+        }
+      ],
+      "createRules": {
+        "inheritRules": "ALL",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "ALL",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "itemsrl",
+      "rules": [
+        {
+          "type": "NOTEMPTY",
+          "errorMessage": "Serial Number is required."
+        }
+      ],
+      "createRules": {
+        "inheritRules": "ALL",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "ALL",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "poitemid",
+      "rules": [
+        {
+          "type": "NOTNULL",
+          "errorMessage": "PO Item ID is required."
+        },
+        {
+          "type": "UNIQUE",
+          "errorMessage": "Tracking already exists for this PO Item.",
+          "ruleAttributes": {
+            "Field": "poitemid"
+          }
+        }
+      ],
+      "createRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "shippedquantity",
+      "rules": [
+        {
+          "type": "NOTEMPTY",
+          "errorMessage": "Enter Shipped Quantity."
+        },
+        {
+          "type": "GREATERTHAN",
+          "errorMessage": "Quantity must be greater than 0.",
+          "ruleAttributes": {
+            "Value": 0
+          }
+        },
+        {
+          "type": "REGULAREXPRESSION",
+          "errorMessage": "Enter valid numeric quantity.",
+          "ruleAttributes": {
+            "Pattern": "^[0-9]+$"
+          }
+        },
+        {
+          "type": "LESSTHANOREQUAL",
+          "errorMessage": "Shipped quantity exceeds available quantity for this PO Item.",
+          "ruleAttributes": {
+            "ValueField": "availableQty"
+          }
+        }
+      ],
+      "createRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "qtyddl",
+      "rules": [
+        {
+          "type": "GREATERTHAN",
+          "errorMessage": "Select valid quantity.",
+          "ruleAttributes": {
+            "Value": 0
+          }
+        }
+      ],
+      "createRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "oem",
+      "rules": [
+        {
+          "type": "REGULAREXPRESSION",
+          "errorMessage": "Invalid OEM format.",
+          "ruleAttributes": {
+            "Pattern": "^[a-zA-Z0-9\\- \\[\\]\\(\\)]+$"
+          }
+        }
+      ],
+      "createRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "project",
+      "rules": [
+        {
+          "type": "REGULAREXPRESSION",
+          "errorMessage": "Invalid project format.",
+          "ruleAttributes": {
+            "Pattern": "^[a-zA-Z0-9\\- \\[\\]\\(\\)]+$"
+          }
+        }
+      ],
+      "createRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "trackingurl",
+      "rules": [
+        {
+          "type": "REGULAREXPRESSION",
+          "errorMessage": "Invalid URL format.",
+          "ruleAttributes": {
+            "Pattern": "^(https?:\\/\\/)?([\\w\\-]+\\.)+[\\w\\-]+(\\/[\\w\\- ./?%&=]*)?$"
+          }
+        }
+      ],
+      "createRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "eta",
+      "rules": [
+        {
+          "type": "NOTEMPTY",
+          "errorMessage": "ETA or Tracking details are required."
+        }
+      ],
+      "createRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "shipmentamount",
+      "rules": [
+        {
+          "type": "REGULAREXPRESSION",
+          "errorMessage": "Invalid shipment amount.",
+          "ruleAttributes": {
+            "Pattern": "^[0-9]+(\\.[0-9]+)?$"
+          }
+        }
+      ],
+      "createRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "backorderedquantity",
+      "rules": [
+        {
+          "type": "REGULAREXPRESSION",
+          "errorMessage": "Invalid backorder quantity.",
+          "ruleAttributes": {
+            "Pattern": "^[0-9]+$"
+          }
+        }
+      ],
+      "createRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "poid",
+      "rules": [
+        {
+          "type": "NOTNULL",
+          "errorMessage": "PO ID is required."
+        },
+        {
+          "type": "GREATERTHAN",
+          "errorMessage": "PO ID must be greater than 0.",
+          "ruleAttributes": {
+            "Value": 0
+          }
+        }
+      ],
+      "createRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "documentid",
+      "rules": [
+        {
+          "type": "NOTNULL",
+          "errorMessage": "Document ID is required."
+        },
+        {
+          "type": "GREATERTHAN",
+          "errorMessage": "Document ID must be greater than 0.",
+          "ruleAttributes": {
+            "Value": 0
+          }
+        }
+      ],
+      "createRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "documentpartid",
+      "rules": [
+        {
+          "type": "NOTNULL",
+          "errorMessage": "Document Part ID is required."
+        },
+        {
+          "type": "GREATERTHAN",
+          "errorMessage": "Document Part ID must be greater than 0.",
+          "ruleAttributes": {
+            "Value": 0
+          }
+        }
+      ],
+      "createRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "varcompanyid",
+      "rules": [
+        {
+          "type": "NOTNULL",
+          "errorMessage": "Company ID is required."
+        }
+      ],
+      "createRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      }
+    },
+    {
+      "apiPropertyName": "documentno",
+      "rules": [
+        {
+          "type": "NOTNULL",
+          "errorMessage": "Document Number is required."
+        },
+        {
+          "type": "NOTEMPTY",
+          "errorMessage": "Document Number cannot be empty."
+        }
+      ],
+      "createRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      },
+      "editRules": {
+        "inheritRules": "",
+        "overrideRules": []
+      }
+    }
+  ],
+  "Export": {
+    "Type": "ATTACHMENT",
+    "FileType": "CSV"
+  }
+}
