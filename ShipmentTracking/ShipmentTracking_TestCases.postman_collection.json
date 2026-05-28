@@ -23,7 +23,7 @@
     },
     {
       "key": "authToken",
-      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNlbGxlcklkIjoiNjAzNiIsIm1lbWJlcklkIjoiMTM3ODQiLCJkZWZhdWx0UHJpY2VQcm9maWxlSWQiOiIxMDA1OCIsIlRpbWV6b25lIjoiQW1lcmljYS9Mb3NfQW5nZWxlcyIsIkRhdGVUaW1lRm9ybWF0IjoibW0tZGQteXl5eSBoaDptbTpzcyIsImFwcGxpY2F0aW9uQ29kZSI6IlZBUlNUQUdSeHhwUHEwRVZTUUFBUElHZ3pPdCIsIm5iZiI6MTc3OTEwNjEyNiwiZXhwIjoxNzgyMTA2MTI2LCJpYXQiOjE3NzkxMDYxMjYsImlzcyI6Imh0dHBzOi8vdnNhcGkudmFyc3RyZWV0LmNvbSIsImF1ZCI6Imh0dHBzOi8vYmFja29mZmljZS52YXJzdHJlZXQuY29tIn0.i2e_NgMhsfSvnG7Ndhj3LX3AFQ9kSzveW1r4harJPfU",
+      "value": "",
       "description": "JWT Bearer token"
     },
     {
